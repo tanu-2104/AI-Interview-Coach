@@ -1,0 +1,14 @@
+{
+  "name": "ai-interview-coach-server",
+  "version": "1.0.0",
+  "description": "Local proxy server that keeps the Anthropic API key off the client for AI Interview Coach",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  }
+}

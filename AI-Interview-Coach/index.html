@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Interview Coach — Practice. Speak. Improve.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="brand"><span class="dot"></span> AI Interview Coach</div>
+    <div style="display:flex;align-items:center;gap:24px">
+      <div class="nav-links">
+        <a href="#roles">Choose Role</a>
+        <a href="#setup">Setup</a>
+        <a href="about.html">About</a>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="fade-up">
+      <p class="eyebrow">// practice out loud, get scored instantly</p>
+      <h1 class="fs-3xl" style="font-size:var(--fs-3xl);line-height:1.05;margin:14px 0 18px;">
+        Speak your answer.<br>Hear your score.
+      </h1>
+      <p style="color:var(--text-dim);max-width:480px;font-size:var(--fs-lg)">
+        A voice-first mock interview coach that asks real questions, listens to you,
+        and gives instant feedback on grammar, confidence and technical depth —
+        right in your browser, no signup, no database.
+      </p>
+      <div style="display:flex;gap:14px;margin-top:32px;flex-wrap:wrap">
+        <a href="#roles" class="btn btn-primary">Start Interview →</a>
+        <a href="about.html" class="btn btn-ghost">How it works</a>
+      </div>
+      <div style="display:flex;gap:18px;margin-top:36px;flex-wrap:wrap">
+        <span class="badge">🎙️ Voice recognition</span>
+        <span class="badge">⚡ Instant feedback</span>
+        <span class="badge">🔒 No data stored</span>
+      </div>
+    </div>
+    <div class="hero-visual card fade-in">
+      <p class="eyebrow">listening…</p>
+      <div class="waveform" style="margin:24px 0">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p style="color:var(--text-dim);font-size:var(--fs-sm)">"Tell me about a time you solved a difficult problem..."</p>
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-dim)">
+        <span>Confidence <b style="color:var(--accent-warm)">86%</b></span>
+        <span>Grammar <b style="color:var(--good)">9/10</b></span>
+        <span>Pace <b style="color:var(--accent)">good</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="roles" class="container" style="padding:80px 24px 20px">
+  <p class="eyebrow">step 1</p>
+  <h2 style="font-size:var(--fs-2xl);margin:10px 0 28px">Choose your interview role</h2>
+  <div class="role-grid" id="roleGrid"></div>
+</section>
+
+<section id="setup" class="container" style="padding:60px 24px 100px">
+  <p class="eyebrow">step 2</p>
+  <h2 style="font-size:var(--fs-2xl);margin:10px 0 28px">Set up your interview</h2>
+  <div class="card setup-grid" id="setupCard">
+    <div>
+      <label class="field-label">Experience Level</label>
+      <div class="pill-group" data-group="experience">
+        <button class="pill active" data-value="fresher">Fresher</button>
+        <button class="pill" data-value="experienced">Experienced</button>
+      </div>
+
+      <label class="field-label">Difficulty</label>
+      <div class="pill-group" data-group="difficulty">
+        <button class="pill active" data-value="easy">Easy</button>
+        <button class="pill" data-value="medium">Medium</button>
+        <button class="pill" data-value="hard">Hard</button>
+      </div>
+
+      <label class="field-label">Language</label>
+      <div class="pill-group" data-group="language">
+        <button class="pill active" data-value="en-IN">English</button>
+        <button class="pill" data-value="hi-IN">Hindi</button>
+      </div>
+    </div>
+
+    <div>
+      <label class="field-label">Number of Questions</label>
+      <div class="pill-group" data-group="count">
+        <button class="pill" data-value="3">3</button>
+        <button class="pill active" data-value="5">5</button>
+        <button class="pill" data-value="7">7</button>
+      </div>
+
+      <label class="field-label">Resume (optional)</label>
+      <div class="resume-upload">
+        <input type="file" id="resumeFile" accept=".txt,.pdf" hidden>
+        <button type="button" id="resumeFileBtn" class="btn btn-ghost" style="font-size:var(--fs-xs);padding:8px 14px">📄 Upload resume (.pdf or .txt)</button>
+        <span id="resumeFileName" class="badge" style="display:none"></span>
+        <span id="resumeParsing" class="badge" style="display:none"><span class="loader"></span> Reading PDF…</span>
+      </div>
+      <textarea id="resumeText" class="manual-input" style="min-height:80px;margin-top:10px"
+        placeholder="…or paste your resume text here. We'll ask 1-2 questions based on your skills."></textarea>
+
+      <div style="margin-top:28px;padding:18px;background:var(--bg-elev-2);border-radius:var(--radius-sm);border:1px solid var(--line)">
+        <p style="font-size:var(--fs-sm);color:var(--text-dim)">Selected role</p>
+        <p id="selectedRoleLabel" style="font-family:var(--font-display);font-size:var(--fs-lg);margin-top:4px;color:var(--accent)">Software Developer</p>
+      </div>
+
+      <button id="startBtn" class="btn btn-primary btn-block" style="margin-top:24px">
+        Start Interview →
+      </button>
+      <p id="speechWarning" style="display:none;color:var(--danger);font-size:var(--fs-xs);margin-top:10px">
+        ⚠️ Your browser doesn't support voice recognition. Try Chrome on desktop or Android.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer container">
+  <span>AI Interview Coach — built for practice, not judgment.</span>
+  <span>No database. No sign-up. Your data stays in your browser.</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/questionBank.js"></script>
+<script src="data/resumeQuestions.js"></script>
+<script src="api/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

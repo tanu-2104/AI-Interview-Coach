@@ -1,0 +1,24 @@
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr !important}
+  .role-grid{grid-template-columns:repeat(2,1fr) !important}
+  .nav-links{display:none}
+  .fs-3xl{font-size:2.4rem !important}
+  .score-hero{flex-direction:column;text-align:center}
+  .score-grid{grid-template-columns:repeat(2,1fr) !important}
+}
+@media (max-width: 600px){
+  .role-grid{grid-template-columns:1fr !important}
+  .setup-grid{grid-template-columns:1fr !important}
+  .score-grid{grid-template-columns:1fr 1fr !important}
+  .container{padding:0 16px}
+  .navbar .container{height:64px}
+  .progress-row{flex-wrap:wrap;gap:10px}
+  .progress-row .progress-track{order:3;flex-basis:100%}
+  .qtimer-row{flex-wrap:wrap;gap:8px}
+  .record-controls{flex-direction:column}
+  .record-controls .btn{width:100%}
+  .cert-card{flex-direction:column;align-items:flex-start}
+  .cert-card > div:last-child{width:100%;display:flex;flex-direction:column}
+  .fscores{gap:8px !important}
+  .question-text{font-size:1.25rem !important}
+}

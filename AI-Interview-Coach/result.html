@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results — AI Interview Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/result.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="brand"><span class="dot"></span> AI Interview Coach</div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">☀️</button>
+      <a href="index.html" class="btn btn-ghost" style="padding:8px 18px">New Interview</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container result-wrap">
+
+  <section class="result-header fade-up">
+    <p class="eyebrow">interview complete</p>
+    <h1 id="overallHeading" style="font-size:var(--fs-2xl);margin:8px 0">Your Results</h1>
+    <p id="roleLine" style="color:var(--text-dim)"></p>
+  </section>
+
+  <section class="score-hero card fade-up">
+    <div class="ring-wrap">
+      <svg class="ring" width="180" height="180" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="78" stroke="var(--bg-elev-2)" stroke-width="14" fill="none"/>
+        <circle id="overallRing" cx="90" cy="90" r="78" stroke="var(--accent)" stroke-width="14" fill="none"
+          stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"/>
+      </svg>
+      <div class="ring-label">
+        <span id="overallScore">0</span><small>%</small>
+      </div>
+    </div>
+    <div class="score-grid" id="scoreGrid"></div>
+  </section>
+
+  <section class="card fade-up">
+    <p class="eyebrow">score breakdown</p>
+    <canvas id="scoreChart" height="110"></canvas>
+  </section>
+
+  <section class="fade-up">
+    <p class="eyebrow" style="margin:32px 0 16px">improvement tips</p>
+    <ul class="tips-list" id="tipsList"></ul>
+  </section>
+
+  <section class="fade-up">
+    <p class="eyebrow" style="margin:32px 0 16px">question-by-question feedback</p>
+    <div id="feedbackList"></div>
+  </section>
+
+  <section class="card cert-card fade-up">
+    <div>
+      <p class="eyebrow">certificate</p>
+      <h3 style="margin:8px 0">Interview Practice Completed</h3>
+      <p style="color:var(--text-dim)">Score: <b id="certScore" style="color:var(--accent-warm)">0%</b></p>
+    </div>
+    <div style="display:flex;gap:12px">
+      <button id="copyBtn" class="btn btn-ghost">📝 Copy Feedback</button>
+      <button id="downloadBtn" class="btn btn-primary">📥 Download PDF</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <span>AI Interview Coach — practice makes confident.</span>
+  <a href="index.html" style="color:var(--accent)">Start another round →</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/questionBank.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/result.js"></script>
+</body>
+</html>

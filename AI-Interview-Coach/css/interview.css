@@ -1,0 +1,27 @@
+.interview-wrap{padding:48px 24px 100px;max-width:760px}
+
+.progress-row{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.progress-track{flex:1;height:6px;border-radius:999px;background:var(--bg-elev-2);overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-warm));transition:width .5s ease}
+
+.question-card{margin-bottom:24px}
+.question-text{font-size:var(--fs-xl);margin-top:8px;line-height:1.35}
+
+.record-card{display:flex;flex-direction:column}
+.record-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rec-indicator{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--danger);font-family:var(--font-mono)}
+
+.transcript-box{
+  min-height:120px;background:var(--bg-elev-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:18px;font-size:var(--fs-base);line-height:1.6;
+}
+.manual-input{margin-top:14px;min-height:100px}
+.resume-upload{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.record-controls{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+.recording .rec-dot{display:inline-block}
+
+.qtimer-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.qtimer-badge{font-family:var(--font-mono);transition:color .2s ease, border-color .2s ease}
+.qtimer-badge.warning{color:var(--accent-warm);border-color:var(--accent-warm)}
+.qtimer-badge.danger{color:var(--danger);border-color:var(--danger);animation:pulse 1.4s ease-out infinite}
